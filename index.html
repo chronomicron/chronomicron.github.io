@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chronomicron — Projects & Engineering</title>
-  <meta name="description" content="Explore the engineering projects of Robert Grou-Szabo: Gazoken, JobQuestR, ChronoVault, Gravity Gridlock, and résumé.">
+  <meta name="description" content="Explore the engineering projects of Robert Grou-Szabo: Gravity Gridlock, Kill-9, Gazoken, ChronoVault, JobQuestR, and résumé.">
   <link rel="canonical" href="https://chronomicron.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Chronomicron — Projects & Engineering">
@@ -152,6 +152,7 @@
     .project-card.jobquestr { --accent: #71c7f1; }
     .project-card.chronovault { --accent: #b69afa; }
     .project-card.gravity-gridlock { --accent: #ff9d70; }
+    .project-card.kill9 { --accent: #ed8cbd; }
     .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .project-icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); }
     .project-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; }
@@ -203,7 +204,7 @@
       <section aria-labelledby="projects-title">
         <div class="section-heading">
           <h2 id="projects-title">Projects</h2>
-          <p>Four projects to explore</p>
+          <p>Five projects to explore</p>
         </div>
         <div class="projects">
           <a class="project-card gravity-gridlock" href="/gravity-gridlock/" aria-label="Play Gravity Gridlock browser game">
@@ -219,6 +220,19 @@
             <span class="card-action"><span>Play Gravity Gridlock</span><span aria-hidden="true">↗</span></span>
           </a>
 
+          <a class="project-card kill9" href="https://github.com/chronomicron/kill-9" target="_blank" rel="noopener noreferrer" aria-label="View Kill-9 Android project on GitHub">
+            <div class="card-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9 3 3-3 3M12.5 15H17"/><path d="M6.5 7h.01M9 7h.01"/></svg>
+              </span>
+              <span class="status">In development</span>
+            </div>
+            <p class="card-kicker">Android · local device utility</p>
+            <h3>Kill-9</h3>
+            <p>An Android app prototype exploring user-triggered app cleanup through Shizuku, with device-specific safety profiles. Current focus: checking Shizuku access and process visibility.</p>
+            <span class="card-action"><span>View the GitHub project</span><span aria-hidden="true">↗</span></span>
+          </a>
+
           <a class="project-card gazoken" href="/gazoken/" aria-label="Open Gazoken image forensics workbench">
             <div class="card-top">
               <span class="project-icon" aria-hidden="true">
@@ -232,19 +246,6 @@
             <span class="card-action"><span>Open Gazoken</span><span aria-hidden="true">↗</span></span>
           </a>
 
-          <a class="project-card jobquestr" href="/jobquestr/" aria-label="Open JobQuestR job search app">
-            <div class="card-top">
-              <span class="project-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M4 7.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7M2.5 12h19M10 12v2h4v-2"/><path d="M6 3.5 4 5.5M18 3.5l2 2"/></svg>
-              </span>
-              <span class="status">Live</span>
-            </div>
-            <p class="card-kicker">Career exploration · web app</p>
-            <h3>JobQuestR</h3>
-            <p>Job search, in motion.</p>
-            <span class="card-action"><span>Open JobQuestR</span><span aria-hidden="true">↗</span></span>
-          </a>
-
           <a class="project-card chronovault" href="https://github.com/chronomicron/ChronoVault" target="_blank" rel="noopener noreferrer" aria-label="View ChronoVault in development on GitHub">
             <div class="card-top">
               <span class="project-icon" aria-hidden="true">
@@ -256,6 +257,19 @@
             <h3>ChronoVault</h3>
             <p>An in-progress project to bring years of photos and videos into one coherent chronological archive.</p>
             <span class="card-action"><span>View the GitHub project</span><span aria-hidden="true">↗</span></span>
+          </a>
+
+          <a class="project-card jobquestr" href="/jobquestr/" aria-label="Open JobQuestR job search app">
+            <div class="card-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 7.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z"/><path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7M2.5 12h19M10 12v2h4v-2"/><path d="M6 3.5 4 5.5M18 3.5l2 2"/></svg>
+              </span>
+              <span class="status">Live</span>
+            </div>
+            <p class="card-kicker">Career exploration · web app</p>
+            <h3>JobQuestR</h3>
+            <p>Job search, in motion.</p>
+            <span class="card-action"><span>Open JobQuestR</span><span aria-hidden="true">↗</span></span>
           </a>
 
         </div>
