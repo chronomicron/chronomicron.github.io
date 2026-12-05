@@ -514,7 +514,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function updateTopNavOffset() {
   const topNav = document.getElementById("top-nav");
   if (!topNav) return;
-  document.documentElement.style.setProperty("--topnav-offset", `${topNav.getBoundingClientRect().height}px`);
+  document.documentElement.style.setProperty("--topnav-offset", `${topNav.getBoundingClientRect().bottom}px`);
 }
 
 /** Reveal the selected site section by sliding the opening hero away. */

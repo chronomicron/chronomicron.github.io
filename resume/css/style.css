@@ -36,6 +36,8 @@
   /* Spacing & sizing */
   --topnav-height: 56px;
   --topnav-offset: var(--topnav-height);
+  --home-rail-width: 76px;
+  --home-rail-mobile-height: 44px;
   --sidebar-width: 240px;
   --radius: 6px;
   --shadow: 0 1px 3px rgba(0,0,0,0.08);
@@ -109,6 +111,7 @@ html, body {
 
 /* Keep the custom pointer consistent across the main page regions. */
 #top-nav,
+#home-rail,
 #sidebar,
 #main-layout,
 #content {
@@ -130,6 +133,7 @@ summary,
 html.cursor-pressed,
 html.cursor-pressed body,
 html.cursor-pressed #top-nav,
+html.cursor-pressed #home-rail,
 html.cursor-pressed #sidebar,
 html.cursor-pressed #main-layout,
 html.cursor-pressed #content,
@@ -247,10 +251,72 @@ a:hover {
 }
 
 /* ---------- TOP NAVIGATION BAR ---------- */
+#home-rail {
+  position: fixed;
+  z-index: 120;
+  inset: 0 auto 0 0;
+  display: flex;
+  width: var(--home-rail-width);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0 24px;
+  border-right: 1px solid rgba(94, 153, 174, .22);
+  color: var(--color-topnav-text);
+  background: color-mix(in srgb, var(--color-topnav-bg) 94%, #061321);
+  backdrop-filter: blur(14px);
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+#home-rail:hover {
+  border-color: rgba(85, 219, 201, .36);
+  background: color-mix(in srgb, var(--color-topnav-bg) 88%, #0b2732);
+  text-decoration: none;
+}
+
+#home-rail:focus-visible {
+  outline: 2px solid #55dbc9;
+  outline-offset: -4px;
+}
+
+.home-rail-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(85, 219, 201, .58);
+  border-radius: 11px;
+  color: #55dbc9;
+  font-size: 19px;
+  font-weight: 750;
+  box-shadow: 0 0 24px rgba(85, 219, 201, .12), inset 0 0 16px rgba(85, 219, 201, .08);
+}
+
+.home-rail-wordmark {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: #c5d4dc;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+}
+
+.home-rail-foot {
+  writing-mode: vertical-rl;
+  color: #708a99;
+  font: 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .12em;
+}
+
+.home-rail-mobile-foot { display: none; }
+
 #top-nav {
   position: fixed;
   top: 0;
-  left: 0;
+  left: var(--home-rail-width);
   right: 0;
   height: var(--topnav-height);
   background-color: var(--color-topnav-bg);
@@ -385,7 +451,7 @@ a:hover {
   top: var(--topnav-offset);
   right: 0;
   bottom: 0;
-  left: 0;
+  left: var(--home-rail-width);
   min-height: 0;
   margin-top: 0;
   overflow: hidden;
@@ -699,6 +765,8 @@ html[lang="ja"] .hero h1 {
 #main-layout {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr) minmax(250px, 300px);
+  width: calc(100% - var(--home-rail-width));
+  margin-left: var(--home-rail-width);
   margin-top: var(--topnav-offset);
   min-height: calc(100vh - var(--topnav-offset));
   scroll-margin-top: var(--topnav-offset);
@@ -3180,7 +3248,44 @@ html[lang="ja"] .hero h1 {
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 768px) {
+  #home-rail {
+    inset: 0 0 auto;
+    width: auto;
+    height: var(--home-rail-mobile-height);
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 14px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(94, 153, 174, .22);
+  }
+
+  .home-rail-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    font-size: 16px;
+  }
+
+  .home-rail-wordmark {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 9px;
+    letter-spacing: .2em;
+  }
+
+  .home-rail-foot { display: none; }
+
+  .home-rail-mobile-foot {
+    display: block;
+    margin-left: auto;
+    color: #708a99;
+    font: 9px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .1em;
+  }
+
   .hero {
+    left: 0;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
@@ -3215,6 +3320,9 @@ html[lang="ja"] .hero h1 {
   .hero-visual-caption { margin-top: -1.25rem; }
 
   #top-nav {
+    top: var(--home-rail-mobile-height);
+    left: 0;
+    right: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
@@ -3301,6 +3409,8 @@ html[lang="ja"] .hero h1 {
   #main-layout {
     display: flex;
     flex-direction: column;
+    width: 100%;
+    margin-left: 0;
   }
 
   #sidebar {
