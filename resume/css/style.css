@@ -3509,7 +3509,7 @@ html[lang="ja"] .hero h1 {
   .hero { transition: none; }
 }
 
-/* Software projects: a featured archive build, an AI lab, and finished work. */
+/* Software projects follow the project-index card language at a larger scale. */
 #content-body[data-page="software"] {
   width: 100%;
   max-width: 1200px;
@@ -3539,21 +3539,21 @@ html[lang="ja"] .hero h1 {
 
 #content-body .software-project-grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
   align-items: stretch;
 }
 
 #content-body .software-project-card {
   position: relative;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  align-content: start;
-  gap: 0.8rem;
+  min-height: 32rem;
   overflow: hidden;
-  padding: 1.2rem;
+  padding: 1.15rem;
   border: 1px solid color-mix(in srgb, var(--project-accent) 32%, var(--color-border));
-  border-radius: calc(var(--radius) * 1.6);
+  border-radius: 1rem;
   color: var(--color-text);
   background:
     radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--project-accent) 12%, transparent), transparent 56%),
@@ -3567,45 +3567,47 @@ html[lang="ja"] .hero h1 {
   z-index: 1;
   border-color: color-mix(in srgb, var(--project-accent) 66%, var(--color-border));
   box-shadow: 0 18px 42px color-mix(in srgb, var(--project-accent) 11%, transparent);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
 #content-body .software-project-chronovault {
   --project-accent: #42dbc5;
-  grid-column: span 6;
-  grid-template-columns: minmax(0, 1.1fr) minmax(210px, 0.9fr);
-  grid-template-rows: auto auto 1fr;
-  min-height: 22rem;
+  grid-column: auto;
 }
 
 #content-body .software-project-ai-server {
   --project-accent: #ae93ff;
-  grid-column: span 6;
-  min-height: 22rem;
+  grid-column: auto;
 }
 
 #content-body .software-project-gravity-gridlock {
   --project-accent: #ff9a73;
-  grid-column: span 6;
-  min-height: 11rem;
+  grid-column: auto;
 }
 
 #content-body .software-project-model-cleaver {
   --project-accent: #83d6be;
-  grid-column: span 6;
-  min-height: 11rem;
+  grid-column: auto;
 }
 
-#content-body .software-project-jobquestr {
-  --project-accent: #f06cbb;
-  grid-column: span 6;
-  min-height: 11rem;
+#content-body .software-project-gazoken {
+  --project-accent: #9edc64;
+  grid-column: auto;
 }
 
 #content-body .software-project-radio-player {
   --project-accent: #72a7d6;
-  grid-column: span 6;
-  min-height: 11rem;
+  grid-column: auto;
+}
+
+#content-body .software-project-jobquestr {
+  --project-accent: #71c7f1;
+  grid-column: auto;
+}
+
+#content-body .software-project-kill-9 {
+  --project-accent: #ed8cbd;
+  grid-column: auto;
 }
 
 #content-body .software-project-card-header {
@@ -3616,9 +3618,49 @@ html[lang="ja"] .hero h1 {
   gap: 0.8rem;
 }
 
-#content-body .software-project-chronovault .software-project-card-header,
-#content-body .software-project-chronovault > h2 {
-  grid-column: 1 / -1;
+#content-body .software-project-image {
+  display: grid;
+  height: 12rem;
+  flex: 0 0 auto;
+  place-items: center;
+  margin: 0.9rem 0 0.1rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 25%, var(--color-border));
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--color-bg) 65%, transparent);
+}
+
+#content-body .software-project-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#content-body .software-project-image.is-placeholder {
+  background:
+    radial-gradient(circle at center, color-mix(in srgb, var(--project-accent) 12%, transparent), transparent 60%),
+    color-mix(in srgb, var(--color-bg) 70%, transparent);
+}
+
+#content-body .software-project-image.is-placeholder svg {
+  width: 8rem;
+  height: 6rem;
+  fill: none;
+  stroke: var(--project-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+  opacity: 0.9;
+}
+
+#content-body .software-project-card > .software-project-kicker {
+  margin: 0.7rem 0 0.2rem;
+  color: var(--project-accent);
+  font: 0.64rem/1.45 var(--font-mono);
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 #content-body .software-project-eyebrow,
@@ -3650,15 +3692,16 @@ html[lang="ja"] .hero h1 {
 }
 
 #content-body .software-project-card > h2 {
-  margin: 0;
-  font-size: clamp(1.15rem, 1.6vw, 1.55rem);
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.25rem, 1.6vw, 1.65rem);
   line-height: 1.25;
 }
 
 #content-body .software-project-copy {
-  display: grid;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   min-width: 0;
-  align-content: start;
   gap: 0.75rem;
 }
 
@@ -3668,76 +3711,6 @@ html[lang="ja"] .hero h1 {
   font-size: 0.92rem;
   line-height: 1.55;
 }
-
-#content-body .software-project-visual {
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 0.55rem;
-  min-width: 0;
-  min-height: 12rem;
-  overflow: hidden;
-  padding: 1rem;
-  border: 1px solid color-mix(in srgb, var(--project-accent) 24%, var(--color-border));
-  border-radius: 1rem;
-  background:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px),
-    color-mix(in srgb, var(--color-bg) 64%, transparent);
-  background-size: 22px 22px;
-}
-
-#content-body .software-project-visual-chronovault { grid-column: 2; grid-row: 3; }
-#content-body .software-project-visual-ai-server { min-height: 8rem; margin-top: auto; }
-
-#content-body .software-flow-track {
-  position: absolute;
-  top: 19%;
-  bottom: 19%;
-  left: 1.8rem;
-  width: 1px;
-  background: linear-gradient(transparent, var(--project-accent), transparent);
-  opacity: 0.55;
-}
-
-#content-body .software-flow-pulse {
-  position: absolute;
-  left: -3px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--project-accent);
-  box-shadow: 0 0 12px var(--project-accent);
-  animation: software-flow-drift 3.2s ease-in-out infinite;
-}
-
-#content-body .software-flow-pulse:nth-child(2) { animation-delay: -1.6s; }
-
-@keyframes software-flow-drift {
-  0%, 100% { top: 0; opacity: 0.4; }
-  50% { top: calc(100% - 7px); opacity: 1; }
-}
-
-#content-body .software-flow-step {
-  position: relative;
-  display: grid;
-  gap: 0.15rem;
-  min-height: 3.2rem;
-  align-content: center;
-  padding: 0.55rem 0.65rem 0.55rem 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--project-accent) 22%, var(--color-border));
-  border-radius: 0.7rem;
-  background: color-mix(in srgb, var(--color-surface) 86%, transparent);
-}
-
-#content-body .software-flow-index {
-  color: var(--project-accent);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-}
-
-#content-body .software-flow-step strong { font-size: 0.8rem; line-height: 1.3; }
 
 #content-body .software-project-tools { display: grid; gap: 0.45rem; }
 
@@ -3790,7 +3763,8 @@ html[lang="ja"] .hero h1 {
 }
 
 #content-body .software-project-link {
-  justify-self: start;
+  align-self: flex-start;
+  margin-top: auto;
   padding: 0.52rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--project-accent) 38%, var(--color-border));
   border-radius: 0.65rem;
@@ -3805,16 +3779,12 @@ html[lang="ja"] .hero h1 {
 
 @media (max-width: 1050px) {
   #content-body .software-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #content-body .software-project-card { grid-column: span 1; }
-  #content-body .software-project-chronovault { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
   #content-body .software-project-grid { grid-template-columns: 1fr; }
-  #content-body .software-project-card { grid-column: 1; }
   #content-body .software-project-card { min-height: 0; }
-  #content-body .software-project-chronovault { grid-template-columns: 1fr; }
-  #content-body .software-project-visual-chronovault { grid-column: 1; grid-row: auto; }
+  #content-body .software-project-image { height: 13rem; }
 }
 
 /* Hardware projects use a workbench layout with signal-path cards. */

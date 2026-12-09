@@ -1242,26 +1242,50 @@ function buildSoftwareProjectBoard(contentBody) {
     en: {
       kicker: "SOFTWARE · GAMES · LOCAL AI · MEDIA",
       lede: "A few projects I’m building to solve useful problems at home and beyond.",
-      featured: "FEATURED BUILD", aiLab: "LOCAL AI LAB", project: "SOFTWARE PROJECT",
+      project: "PROJECT",
       details: "Project details", toolchain: "Tools in the workshop",
-      chronoFlow: ["Scattered media", "Review dates", "Chronological archive"],
-      aiFlow: ["Home GPU server", "Local models", "Tools & agents"]
+      cards: {
+        "gravity-gridlock": { kicker: "BROWSER GAME · MATCH-THREE STRATEGY", image: "/assets/project-previews/gravity-gridlock.png", alt: "Gravity Gridlock two-player fruit-tile game board" },
+        "model-cleaver": { kicker: "LOCAL AI · GPU OPTIMIZATION", image: "/assets/project-previews/model-cleaver.png", alt: "Model Cleaver local model optimization workbench" },
+        gazoken: { kicker: "IMAGE FORENSICS · BROWSER WORKBENCH", image: "/assets/project-previews/gazoken.png", alt: "Gazoken image and JPEG analysis workbench" },
+        chronovault: { kicker: "PERSONAL MEDIA ARCHIVE · LOCAL-FIRST", image: "/assets/project-previews/chronovault.png", alt: "ChronoVault staged media archive workflow" },
+        jobquestr: { kicker: "CAREER EXPLORATION · WEB APP", image: "/assets/project-previews/jobquestr.png", alt: "JobQuestR Montréal job-search map" },
+        "kill-9": { kicker: "ANDROID · LOCAL DEVICE UTILITY", image: "/assets/project-previews/kill-9.png", alt: "Kill-9 Android process snapshot" },
+        "radio-player": { kicker: "ANDROID · ACCESSIBLE LISTENING" },
+        "ai-server": { kicker: "SELF-HOSTED AI · HOME SERVER" }
+      },
     },
     fr: {
       kicker: "LOGICIEL · JEUX · IA LOCALE · MÉDIAS",
       lede: "Quelques projets que je développe pour résoudre des problèmes concrets, à la maison et ailleurs.",
-      featured: "PROJET À LA UNE", aiLab: "LABORATOIRE IA LOCALE", project: "PROJET LOGICIEL",
+      project: "PROJET",
       details: "Détails du projet", toolchain: "Outils à l’essai",
-      chronoFlow: ["Médias dispersés", "Vérifier les dates", "Archive chronologique"],
-      aiFlow: ["Serveur GPU maison", "Modèles locaux", "Outils et agents"]
+      cards: {
+        "gravity-gridlock": { kicker: "JEU NAVIGATEUR · STRATÉGIE MATCH-3", image: "/assets/project-previews/gravity-gridlock.png", alt: "Plateau de jeu à tuiles fruitées de Gravity Gridlock" },
+        "model-cleaver": { kicker: "IA LOCALE · OPTIMISATION GPU", image: "/assets/project-previews/model-cleaver.png", alt: "Atelier d’optimisation locale de Model Cleaver" },
+        gazoken: { kicker: "ANALYSE D’IMAGES · ATELIER WEB", image: "/assets/project-previews/gazoken.png", alt: "Atelier Gazoken d’analyse d’images et de JPEG" },
+        chronovault: { kicker: "ARCHIVE MÉDIA · LOCALE", image: "/assets/project-previews/chronovault.png", alt: "Flux de travail d’archivage média de ChronoVault" },
+        jobquestr: { kicker: "RECHERCHE D’EMPLOI · APPLICATION WEB", image: "/assets/project-previews/jobquestr.png", alt: "Carte de recherche d’emploi montréalaise de JobQuestR" },
+        "kill-9": { kicker: "ANDROID · OUTIL LOCAL", image: "/assets/project-previews/kill-9.png", alt: "Instantané des processus Android dans Kill-9" },
+        "radio-player": { kicker: "ANDROID · ÉCOUTE ACCESSIBLE" },
+        "ai-server": { kicker: "IA AUTOHÉBERGÉE · SERVEUR MAISON" }
+      },
     },
     ja: {
       kicker: "ソフトウェア · ゲーム · ローカルAI · メディア",
       lede: "身近な課題を解決するために開発しているプロジェクトを紹介します。",
-      featured: "注目プロジェクト", aiLab: "ローカルAI環境", project: "ソフトウェアプロジェクト",
+      project: "プロジェクト",
       details: "プロジェクトの詳細", toolchain: "試しているツール",
-      chronoFlow: ["各所に散在するメディア", "日付を確認", "時系列アーカイブ"],
-      aiFlow: ["自宅のGPUサーバ", "ローカルモデル", "ツールとエージェント"]
+      cards: {
+        "gravity-gridlock": { kicker: "ブラウザーゲーム · マッチ3戦略", image: "/assets/project-previews/gravity-gridlock.png", alt: "Gravity Gridlock の2人用フルーツタイルゲーム盤" },
+        "model-cleaver": { kicker: "ローカルAI · GPU最適化", image: "/assets/project-previews/model-cleaver.png", alt: "Model Cleaver のローカルモデル最適化ワークベンチ" },
+        gazoken: { kicker: "画像解析 · ブラウザーワークベンチ", image: "/assets/project-previews/gazoken.png", alt: "Gazoken の画像・JPEG解析ワークベンチ" },
+        chronovault: { kicker: "個人メディアアーカイブ · ローカル優先", image: "/assets/project-previews/chronovault.png", alt: "ChronoVault の段階的なメディア保管ワークフロー" },
+        jobquestr: { kicker: "キャリア探索 · ウェブアプリ", image: "/assets/project-previews/jobquestr.png", alt: "JobQuestR のモントリオール求人マップ" },
+        "kill-9": { kicker: "Android · 端末ユーティリティ", image: "/assets/project-previews/kill-9.png", alt: "Kill-9 の Android プロセス一覧" },
+        "radio-player": { kicker: "Android · 聴きやすいラジオ" },
+        "ai-server": { kicker: "セルフホストAI · 自宅サーバ" }
+      },
     }
   })[currentLang];
   if (!copy) return;
@@ -1290,13 +1314,17 @@ function buildSoftwareProjectBoard(contentBody) {
       ? "gravity-gridlock"
       : /model cleaver/.test(normalizedTitle)
         ? "model-cleaver"
+        : /gazoken/.test(normalizedTitle)
+          ? "gazoken"
         : /chronovault/.test(normalizedTitle)
-      ? "chronovault"
-      : /jobquestr/.test(normalizedTitle)
-        ? "jobquestr"
-        : /radio player|vlc/.test(normalizedTitle)
-          ? "radio-player"
-          : "ai-server";
+          ? "chronovault"
+          : /jobquestr/.test(normalizedTitle)
+            ? "jobquestr"
+            : /kill-9/.test(normalizedTitle)
+              ? "kill-9"
+              : /radio player|vlc/.test(normalizedTitle)
+                ? "radio-player"
+                : "ai-server";
     const statusNode = sourceNodes.find(element => element.matches("p") && element.querySelector("strong"));
     const status = statusNode ? statusNode.textContent.replace(/^[^:：]*[:：]\s*/, "").trim() : "";
     const bodyNodes = sourceNodes.filter(element => element !== statusNode);
@@ -1308,19 +1336,38 @@ function buildSoftwareProjectBoard(contentBody) {
     article.className = `software-project-card software-project-${type}`;
     const header = document.createElement("div");
     header.className = "software-project-card-header";
-    const eyebrow = document.createElement("span");
-    eyebrow.className = "software-project-eyebrow";
-    eyebrow.textContent = type === "chronovault" ? copy.featured : type === "ai-server" ? copy.aiLab : copy.project;
     const statusBadge = document.createElement("span");
     statusBadge.className = `software-project-status${/complete|terminé|完了/i.test(status) ? " is-complete" : ""}`;
     statusBadge.textContent = status;
-    header.append(eyebrow, statusBadge);
+    header.append(statusBadge);
 
     const titleElement = document.createElement("h2");
     titleElement.textContent = title;
     const content = document.createElement("div");
     content.className = "software-project-copy";
     if (leadNode) content.appendChild(leadNode.cloneNode(true));
+    const cardCopy = copy.cards[type];
+    const imageFrame = document.createElement("div");
+    imageFrame.className = "software-project-image";
+    if (cardCopy?.image) {
+      const image = document.createElement("img");
+      image.src = cardCopy.image;
+      image.alt = cardCopy.alt;
+      image.loading = "lazy";
+      image.decoding = "async";
+      imageFrame.appendChild(image);
+    } else {
+      imageFrame.classList.add("is-placeholder");
+      imageFrame.setAttribute("aria-hidden", "true");
+      imageFrame.innerHTML = type === "radio-player"
+        ? "<svg viewBox='0 0 120 90'><rect x='27' y='18' width='66' height='54' rx='8'/><circle cx='60' cy='45' r='15'/><path d='M60 37v9l7 5M38 29h12M79 29h5M37 62h8M75 62h8'/><path d='M18 36c-5 5-5 13 0 18M102 36c5 5 5 13 0 18'/></svg>"
+        : "<svg viewBox='0 0 120 90'><rect x='22' y='18' width='42' height='18' rx='4'/><rect x='22' y='39' width='42' height='18' rx='4'/><rect x='22' y='60' width='42' height='12' rx='4'/><path d='M31 27h2M31 48h2M31 66h2M64 27h18l10 9v18h-18M64 48h11M64 66h27'/><circle cx='92' cy='36' r='3'/><circle cx='75' cy='48' r='3'/><circle cx='91' cy='66' r='3'/></svg>";
+    }
+    article.append(header, imageFrame);
+    const kicker = document.createElement("p");
+    kicker.className = "software-project-kicker";
+    kicker.textContent = cardCopy?.kicker || copy.project;
+    article.append(kicker, titleElement, content);
 
     if ((type === "chronovault" || type === "radio-player") && bodyNodes.some(element => element !== leadNode)) {
       const details = document.createElement("details");
@@ -1363,19 +1410,10 @@ function buildSoftwareProjectBoard(contentBody) {
       content.appendChild(action);
     });
 
-    article.append(header, titleElement, content);
-    if (type === "chronovault" || type === "ai-server") {
-      const visual = document.createElement("div");
-      visual.className = `software-project-visual software-project-visual-${type}`;
-      visual.setAttribute("aria-hidden", "true");
-      const labels = type === "chronovault" ? copy.chronoFlow : copy.aiFlow;
-      visual.innerHTML = `<div class="software-flow-track"><span class="software-flow-pulse"></span><span class="software-flow-pulse"></span></div>${labels.map((label, index) => `<div class="software-flow-step"><span class="software-flow-index">0${index + 1}</span><strong>${label}</strong></div>`).join("")}`;
-      article.appendChild(visual);
-    }
     return { type, article };
   });
 
-  const order = ["gravity-gridlock", "model-cleaver", "chronovault", "jobquestr", "radio-player", "ai-server"];
+  const order = ["gravity-gridlock", "model-cleaver", "gazoken", "chronovault", "jobquestr", "kill-9", "radio-player", "ai-server"];
   projects.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
   projects.forEach(project => grid.appendChild(project.article));
   board.append(kicker, lede, grid);

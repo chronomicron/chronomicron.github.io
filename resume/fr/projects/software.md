@@ -3,14 +3,14 @@
 ## Gravity Gridlock
 **Statut :** Version de test jouable
 
-Un jeu de stratégie et de réflexion original à deux joueurs, construit autour d’un plateau commun de type match-3. Les joueurs associent des tuiles pour ouvrir la voie à leur bulle, puis font pivoter le plateau afin de changer la gravité et de rejoindre le coin de départ adverse.
+Un jeu navigateur à deux joueurs sur un plateau partagé de tuiles fruitées. Associez des tuiles pour dégager la route de votre bulle, puis faites pivoter le plateau afin que la gravité redessine les chemins vers les coins des joueurs.
 
 [Jouer à Gravity Gridlock](/gravity-gridlock/)
 
 ## Model Cleaver
 **Statut :** En développement
 
-Un atelier reproductible pour trouver des modèles de langage locaux adaptés aux GPU à mémoire vidéo limitée. Il compare la quantification et le placement sur GPU selon l’utilisation de mémoire, la vitesse des requêtes et de la génération, ainsi que la qualité des résultats.
+Un laboratoire de modèles locaux qui mesure ce qui fonctionne sur des GPU à mémoire limitée. Il inventorie les fichiers de modèles, compare la quantification et le placement sur GPU, puis consigne la mémoire utilisée, la vitesse des requêtes et de la génération ainsi que la qualité des résultats.
 
 ![GitHub](/resume/assets/icons/alpha/github-logo.png) [Dépôt GitHub](https://github.com/chronomicron/ModelCleaver)
 
@@ -21,22 +21,35 @@ ChronoVault est ma réponse à un problème numérique bien connu : des années 
 
 Le projet est conçu pour rassembler les médias, les organiser par date et signaler les dates incertaines afin de les vérifier. Les métadonnées de l’appareil photo, le GPS, l’historique d’édition ou même l’OCR d’une date imprimée peuvent fournir des indices utiles.
 
-**Le problème qu’il résout**  
-Au fil des ans, photos et vidéos s’accumulent sur téléphones, appareils photo, sauvegardes infonuagiques et disques externes oubliés. Il est rare d’avoir un seul endroit propre où tout se trouve. Les doublons, les exports de téléphone en vrac et les structures de dossiers incohérentes empirent la situation. ChronoVault rassemble tout cela dans une archive datée et cohérente, sans avoir à tout trier à la main.
+Son processus par étapes indexe les disques sources, prépare un inventaire, copie les fichiers sélectionnés dans l’archive, puis vérifie le résultat avec sa base de données tout en laissant les originaux à leur place.
 
 ![GitHub](/resume/assets/icons/alpha/github-logo.png) [Dépôt GitHub](https://github.com/chronomicron/ChronoVault)
+
+## Gazoken
+**Statut :** En ligne
+
+Un atelier d’analyse d’images dans le navigateur. Il permet d’examiner les pixels et les octets, de lire les métadonnées, d’inspecter les tables et cartes de quantification JPEG et de comparer les traces de traitement d’image.
+
+[Ouvrir Gazoken](/gazoken/)
 
 ## JobQuestR
 **Statut :** En développement
 
-Un espace de recherche d’emploi sur carte qui rassemble la recherche sur les entreprises et les postes, les notes de candidature, les suivis et les activités dans une interface centrée sur Montréal.
+Un espace de recherche d’emploi centré sur Montréal. Situez les entreprises et les postes sur une carte, gardez les notes avec chaque possibilité et suivez les relances et vos activités de recherche près de l’offre d’emploi.
 
 [Ouvrir JobQuestR](/jobquestr/)
+
+## Kill-9
+**Statut :** En développement
+
+Un outil Android pour examiner des instantanés des processus et expérimenter la gestion d’applications contrôlée par l’utilisateur avec Shizuku. Le prototype actuel affiche les processus en cours et n’arrête pas les applications automatiquement.
+
+![GitHub](/resume/assets/icons/alpha/github-logo.png) [Dépôt GitHub](https://github.com/chronomicron/kill-9)
 
 ## Radio Player
 **Statut :** Prototype Android
 
-Issu de mon lecteur VLC à horaire fixe, Radio Player est devenu une application Android d’écoute simple, conçue pour une personne âgée malentendante. De grandes tuiles donnent accès à la radio et à l’audio de chaînes télé en un geste, avec écoute au casque et horaire quotidien prévisible.
+Radio Player est une application Android d’écoute conçue pour une personne âgée malentendante, issue de mon lecteur VLC à horaire fixe. De grandes tuiles lancent la radio et l’audio télé en un geste; un horaire quotidien rend les émissions familières faciles à retrouver au casque.
 
 Le prototype explore aussi la reprise après une interruption de la connexion Wi-Fi de la résidence, grâce à un parcours de connexion au portail capturé, ainsi que des signaux de présence à distance pour vérifier si le téléphone est toujours en ligne.
 
@@ -45,7 +58,7 @@ Le prototype explore aussi la reprise après une interruption de la connexion Wi
 ## IA personnelle et serveur local
 **Statut :** En cours
 
-J’ai construit un serveur domestique équipé d’un GPU pour expérimenter avec des modèles de langage en local. Je le transforme en atelier d’IA privé où je relie des modèles locaux à des assistants de programmation et à des agents.
+J’ai assemblé un serveur domestique équipé d’un GPU pour exécuter des modèles locaux et les relier à des outils de développement. Cet environnement me permet d’essayer des assistants de programmation, des agents, l’entraînement de modèles, la commande vocale et Git auto-hébergé sur mon propre matériel.
 
 - Ollama · modèles locaux
 - Hermes · expérimentation avec des agents
