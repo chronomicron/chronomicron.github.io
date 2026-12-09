@@ -1,17 +1,18 @@
 # Software Applications
 
-## Personal Home AI & Local Server
-**Status:** Ongoing
+## Gravity Gridlock
+**Status:** Browser playtest
 
-I built a GPU-equipped home server as a private workshop for running and experimenting with language models locally. I’m connecting local models to coding assistants and agent tools to explore what a useful, self-hosted AI setup can do.
+An original two-player strategy puzzle game built around a shared match-three board. Players match tiles to open paths for their bubbles, then rotate the board to shift gravity and race toward the opponent’s starting corner.
 
-- Ollama · local models
-- Hermes · agent experiments
-- OpenClaw · agent experiments
-- Cline · VS Code + Ollama
-- Unsloth · model training
-- Home server · self-hosted Git
-- Alexa · voice experiment
+[Play Gravity Gridlock](/gravity-gridlock/)
+
+## Model Cleaver
+**Status:** In development
+
+A reproducible workbench for finding useful local language models that fit limited-VRAM GPUs. It compares quantization and GPU placement options against memory use, prompt and generation speed, and task quality, with experiments designed to be repeatable.
+
+![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub Repository](https://github.com/chronomicron/ModelCleaver)
 
 ## ChronoVault
 **Status:** In development
@@ -25,22 +26,31 @@ Over the years photos and videos accumulate across phones, cameras, cloud backup
 
 ![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub Repository](https://github.com/chronomicron/ChronoVault)
 
-## Scheduled VLC Media Player
-**Status:** Completed
+## JobQuestR
+**Status:** In development
 
-A custom application that controls VLC Media Player through its API. It maintains a local database of TV shows and movies and plays them on a set schedule every day.
+A map-based job-search workspace that brings company and role research, application notes, follow-ups, and activity together in one Montréal-centered interface.
 
-Designed for my mother so the television would automatically turn on and play:
-- Game shows in the morning
-- Soap operas in the afternoon
-- Older dramas in the evening
+[Open JobQuestR](/jobquestr/)
 
-No channel changing required — the same shows appeared at the same times every day.
+## Radio Player
+**Status:** Android prototype
 
-![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub Repository](https://github.com/chronomicron/VLC_scheduler)
+Evolved from my scheduled VLC media player into a simple Android listening app for an older listener who is hard of hearing. Large station tiles provide one-tap access to radio and TV audio, with headphone listening and a predictable daily schedule.
 
-## Game Mods
-**Status:** Completed
+The prototype also explores recovering from residence Wi-Fi sign-in interruptions through a captured portal workflow, plus remote check-ins to monitor whether the phone is still online.
 
-- Valheim mod
-- RimWorld mod
+![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub Repository](https://github.com/chronomicron/RadioPlayer)
+
+## Personal Home AI & Local Server
+**Status:** Ongoing
+
+I built a GPU-equipped home server as a private workshop for running and experimenting with language models locally. I’m connecting local models to coding assistants and agent tools to explore what a useful, self-hosted AI setup can do.
+
+- Ollama · local models
+- Hermes · agent experiments
+- OpenClaw · agent experiments
+- Cline · VS Code + Ollama
+- Unsloth · model training
+- Home server · self-hosted Git
+- Alexa · voice experiment

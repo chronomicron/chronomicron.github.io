@@ -1,17 +1,18 @@
 # ソフトウェア
 
-## パーソナル AI とローカルサーバ
-**状態：** 進行中
+## Gravity Gridlock
+**状態：** ブラウザ版プレイテスト
 
-GPU を搭載した自宅サーバを構築し、言語モデルをローカルで実行・検証するためのプライベートな環境として育てています。ローカルモデルにコーディング支援ツールやエージェントをつなぎ、自分の AI 環境で何ができるか試しています。
+共有のマッチ3ボードで対戦する、オリジナルの二人用ストラテジーパズルです。タイルをそろえてバブルの進路を開き、ボードを回転して重力を変えながら、相手のスタート地点を目指します。
 
-- Ollama · ローカルモデル
-- Hermes · エージェント実験
-- OpenClaw · エージェント実験
-- Cline · VS Code + Ollama
-- Unsloth · モデルトレーニング
-- 自宅サーバ · セルフホスト Git
-- Alexa · 音声操作の実験
+[Gravity Gridlock をプレイ](/gravity-gridlock/)
+
+## Model Cleaver
+**状態：** 開発中
+
+VRAM の限られた GPU で動かせる実用的なローカル言語モデルを探すための、再現可能なワークベンチです。量子化や GPU への配置を変え、メモリ使用量、プロンプト処理・生成速度、タスク品質を比較します。
+
+![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub リポジトリ](https://github.com/chronomicron/ModelCleaver)
 
 ## ChronoVault
 **状態：** 開発中
@@ -25,22 +26,31 @@ ChronoVault は、長年にわたって古いドライブ、USB、DVD、NAS、�
 
 ![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub リポジトリ](https://github.com/chronomicron/ChronoVault)
 
-## スケジュール再生対応 VLC プレーヤ
-**状態：** 完了
+## JobQuestR
+**状態：** 開発中
 
-VLC Media Player を API 経由で制御する独自アプリです。番組や映画のローカルデータベースを持ち、毎日決まった時間帯に再生します。
+企業や職種の調査、応募メモ、フォローアップ、活動記録を、モントリオールを中心とした地図インターフェースにまとめる求人検索ワークスペースです。
 
-母のために設計したもので、テレビが自動で付き、次のような流れになります。
-- 朝：クイズ・バラエティ系
-- 昼：連続ドラマ（ソープオペラ）
-- 夜：往年のドラマ
+[JobQuestR を開く](/jobquestr/)
 
-チャンネル操作は不要で、同じ番組が毎日同じ時間に流れます。
+## Radio Player
+**状態：** Android プロトタイプ
 
-![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub リポジトリ](https://github.com/chronomicron/VLC_scheduler)
+決まった時間に再生する VLC プレーヤーから発展した、難聴の高齢者向けのシンプルな Android 聴取アプリです。大きな局タイルをワンタップするとラジオやテレビ音声を再生でき、ヘッドホンでの利用と予測しやすい日課を想定しています。
 
-## ゲーム MOD
-**状態：** 完了
+Wi-Fi のサインインが切れた際の復旧方法として、記録したポータル画面を使う接続手順と、端末がオンラインか確認するリモートチェックインも試作しています。
 
-- Valheim 用 MOD
-- RimWorld 用 MOD
+![GitHub](/resume/assets/icons/alpha/github-logo.png) [GitHub リポジトリ](https://github.com/chronomicron/RadioPlayer)
+
+## パーソナル AI とローカルサーバ
+**状態：** 進行中
+
+GPU を搭載した自宅サーバを構築し、言語モデルをローカルで実行・検証するためのプライベートな環境として育てています。ローカルモデルにコーディング支援ツールやエージェントをつなぎ、自分の AI 環境で何ができるか試しています。
+
+- Ollama · ローカルモデル
+- Hermes · エージェント実験
+- OpenClaw · エージェント実験
+- Cline · VS Code + Ollama
+- Unsloth · モデルトレーニング
+- 自宅サーバ · セルフホスト Git
+- Alexa · 音声操作の実験

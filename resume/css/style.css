@@ -3572,7 +3572,7 @@ html[lang="ja"] .hero h1 {
 
 #content-body .software-project-chronovault {
   --project-accent: #42dbc5;
-  grid-column: span 7;
+  grid-column: span 6;
   grid-template-columns: minmax(0, 1.1fr) minmax(210px, 0.9fr);
   grid-template-rows: auto auto 1fr;
   min-height: 22rem;
@@ -3580,12 +3580,29 @@ html[lang="ja"] .hero h1 {
 
 #content-body .software-project-ai-server {
   --project-accent: #ae93ff;
-  grid-column: span 5;
+  grid-column: span 6;
   min-height: 22rem;
 }
 
-#content-body .software-project-vlc,
-#content-body .software-project-mods {
+#content-body .software-project-gravity-gridlock {
+  --project-accent: #ff9a73;
+  grid-column: span 6;
+  min-height: 11rem;
+}
+
+#content-body .software-project-model-cleaver {
+  --project-accent: #83d6be;
+  grid-column: span 6;
+  min-height: 11rem;
+}
+
+#content-body .software-project-jobquestr {
+  --project-accent: #f06cbb;
+  grid-column: span 6;
+  min-height: 11rem;
+}
+
+#content-body .software-project-radio-player {
   --project-accent: #72a7d6;
   grid-column: span 6;
   min-height: 11rem;
@@ -3772,7 +3789,7 @@ html[lang="ja"] .hero h1 {
   line-height: 1.5;
 }
 
-#content-body .software-project-repo {
+#content-body .software-project-link {
   justify-self: start;
   padding: 0.52rem 0.75rem;
   border: 1px solid color-mix(in srgb, var(--project-accent) 38%, var(--color-border));
@@ -3784,20 +3801,17 @@ html[lang="ja"] .hero h1 {
   text-decoration: none;
 }
 
-#content-body .software-project-repo:hover { background: color-mix(in srgb, var(--project-accent) 15%, var(--color-bg)); }
+#content-body .software-project-link:hover { background: color-mix(in srgb, var(--project-accent) 15%, var(--color-bg)); }
 
 @media (max-width: 1050px) {
   #content-body .software-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #content-body .software-project-chronovault,
-  #content-body .software-project-ai-server { grid-column: 1 / -1; }
+  #content-body .software-project-card { grid-column: span 1; }
+  #content-body .software-project-chronovault { grid-column: 1 / -1; }
 }
 
 @media (max-width: 760px) {
   #content-body .software-project-grid { grid-template-columns: 1fr; }
-  #content-body .software-project-chronovault,
-  #content-body .software-project-ai-server,
-  #content-body .software-project-vlc,
-  #content-body .software-project-mods { grid-column: 1; }
+  #content-body .software-project-card { grid-column: 1; }
   #content-body .software-project-card { min-height: 0; }
   #content-body .software-project-chronovault { grid-template-columns: 1fr; }
   #content-body .software-project-visual-chronovault { grid-column: 1; grid-row: auto; }

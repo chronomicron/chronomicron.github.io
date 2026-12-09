@@ -1240,25 +1240,25 @@ function buildSoftwareProjectBoard(contentBody) {
 
   const copy = ({
     en: {
-      kicker: "SOFTWARE · LOCAL AI · PERSONAL ARCHIVING",
+      kicker: "SOFTWARE · GAMES · LOCAL AI · MEDIA",
       lede: "A few projects I’m building to solve useful problems at home and beyond.",
-      featured: "FEATURED BUILD", aiLab: "LOCAL AI LAB", completed: "COMPLETED PROJECT",
+      featured: "FEATURED BUILD", aiLab: "LOCAL AI LAB", project: "SOFTWARE PROJECT",
       details: "Project details", toolchain: "Tools in the workshop",
       chronoFlow: ["Scattered media", "Review dates", "Chronological archive"],
       aiFlow: ["Home GPU server", "Local models", "Tools & agents"]
     },
     fr: {
-      kicker: "LOGICIEL · IA LOCALE · ARCHIVAGE PERSONNEL",
+      kicker: "LOGICIEL · JEUX · IA LOCALE · MÉDIAS",
       lede: "Quelques projets que je développe pour résoudre des problèmes concrets, à la maison et ailleurs.",
-      featured: "PROJET À LA UNE", aiLab: "LABORATOIRE IA LOCALE", completed: "PROJET TERMINÉ",
+      featured: "PROJET À LA UNE", aiLab: "LABORATOIRE IA LOCALE", project: "PROJET LOGICIEL",
       details: "Détails du projet", toolchain: "Outils à l’essai",
       chronoFlow: ["Médias dispersés", "Vérifier les dates", "Archive chronologique"],
       aiFlow: ["Serveur GPU maison", "Modèles locaux", "Outils et agents"]
     },
     ja: {
-      kicker: "ソフトウェア · ローカルAI · 個人メディア整理",
+      kicker: "ソフトウェア · ゲーム · ローカルAI · メディア",
       lede: "身近な課題を解決するために開発しているプロジェクトを紹介します。",
-      featured: "注目プロジェクト", aiLab: "ローカルAI環境", completed: "完成したプロジェクト",
+      featured: "注目プロジェクト", aiLab: "ローカルAI環境", project: "ソフトウェアプロジェクト",
       details: "プロジェクトの詳細", toolchain: "試しているツール",
       chronoFlow: ["各所に散在するメディア", "日付を確認", "時系列アーカイブ"],
       aiFlow: ["自宅のGPUサーバ", "ローカルモデル", "ツールとエージェント"]
@@ -1286,18 +1286,22 @@ function buildSoftwareProjectBoard(contentBody) {
     }
     const title = projectHeading.textContent.trim();
     const normalizedTitle = title.toLocaleLowerCase();
-    const type = /chronovault/.test(normalizedTitle)
+    const type = /gravity gridlock/.test(normalizedTitle)
+      ? "gravity-gridlock"
+      : /model cleaver/.test(normalizedTitle)
+        ? "model-cleaver"
+        : /chronovault/.test(normalizedTitle)
       ? "chronovault"
-      : /vlc/.test(normalizedTitle)
-        ? "vlc"
-        : /game|mod|ゲーム/i.test(title)
-          ? "mods"
+      : /jobquestr/.test(normalizedTitle)
+        ? "jobquestr"
+        : /radio player|vlc/.test(normalizedTitle)
+          ? "radio-player"
           : "ai-server";
     const statusNode = sourceNodes.find(element => element.matches("p") && element.querySelector("strong"));
     const status = statusNode ? statusNode.textContent.replace(/^[^:：]*[:：]\s*/, "").trim() : "";
     const bodyNodes = sourceNodes.filter(element => element !== statusNode);
-    const repoLinks = bodyNodes.flatMap(element => [...element.querySelectorAll("a[href*='github.com']")]);
-    const leadNode = bodyNodes.find(element => element.matches("p") && !element.querySelector("a[href*='github.com']"));
+    const projectLinks = bodyNodes.flatMap(element => [...element.querySelectorAll("a[href]")]);
+    const leadNode = bodyNodes.find(element => element.matches("p") && !element.querySelector("a[href]"));
     const toolList = bodyNodes.find(element => element.tagName === "UL");
 
     const article = document.createElement("article");
@@ -1306,9 +1310,9 @@ function buildSoftwareProjectBoard(contentBody) {
     header.className = "software-project-card-header";
     const eyebrow = document.createElement("span");
     eyebrow.className = "software-project-eyebrow";
-    eyebrow.textContent = type === "chronovault" ? copy.featured : type === "ai-server" ? copy.aiLab : copy.completed;
+    eyebrow.textContent = type === "chronovault" ? copy.featured : type === "ai-server" ? copy.aiLab : copy.project;
     const statusBadge = document.createElement("span");
-    statusBadge.className = `software-project-status${type === "vlc" || type === "mods" ? " is-complete" : ""}`;
+    statusBadge.className = `software-project-status${/complete|terminé|完了/i.test(status) ? " is-complete" : ""}`;
     statusBadge.textContent = status;
     header.append(eyebrow, statusBadge);
 
@@ -1318,52 +1322,43 @@ function buildSoftwareProjectBoard(contentBody) {
     content.className = "software-project-copy";
     if (leadNode) content.appendChild(leadNode.cloneNode(true));
 
-    if ((type === "chronovault" || type === "vlc") && bodyNodes.some(element => element !== leadNode)) {
+    if ((type === "chronovault" || type === "radio-player") && bodyNodes.some(element => element !== leadNode)) {
       const details = document.createElement("details");
       details.className = "software-project-details";
       const summary = document.createElement("summary");
       summary.textContent = copy.details;
       details.appendChild(summary);
-      bodyNodes.filter(element => element !== leadNode && !element.querySelector("a[href*='github.com']"))
+      bodyNodes.filter(element => element !== leadNode && !element.querySelector("a[href]"))
         .forEach(element => details.appendChild(element.cloneNode(true)));
       if (details.childElementCount > 1) content.appendChild(details);
     }
 
-    if ((type === "ai-server" || type === "mods") && toolList) {
-      if (type === "ai-server") {
-        const toolsBlock = document.createElement("div");
-        toolsBlock.className = "software-project-tools";
-        const toolsTitle = document.createElement("span");
-        toolsTitle.className = "software-project-tools-title";
-        toolsTitle.textContent = copy.toolchain;
-        toolsBlock.appendChild(toolsTitle);
-        const chips = document.createElement("div");
-        chips.className = "software-tool-chips";
-        [...toolList.querySelectorAll(":scope > li")].forEach(item => {
-          const chip = document.createElement("span");
-          chip.textContent = item.textContent.trim();
-          chips.appendChild(chip);
-        });
-        toolsBlock.appendChild(chips);
-        content.appendChild(toolsBlock);
-      } else {
-        const chips = document.createElement("div");
-        chips.className = "software-tool-chips software-mod-chips";
-        [...toolList.querySelectorAll(":scope > li")].forEach(item => {
-          const chip = document.createElement("span");
-          chip.textContent = item.textContent.trim();
-          chips.appendChild(chip);
-        });
-        content.appendChild(chips);
-      }
+    if (type === "ai-server" && toolList) {
+      const toolsBlock = document.createElement("div");
+      toolsBlock.className = "software-project-tools";
+      const toolsTitle = document.createElement("span");
+      toolsTitle.className = "software-project-tools-title";
+      toolsTitle.textContent = copy.toolchain;
+      toolsBlock.appendChild(toolsTitle);
+      const chips = document.createElement("div");
+      chips.className = "software-tool-chips";
+      [...toolList.querySelectorAll(":scope > li")].forEach(item => {
+        const chip = document.createElement("span");
+        chip.textContent = item.textContent.trim();
+        chips.appendChild(chip);
+      });
+      toolsBlock.appendChild(chips);
+      content.appendChild(toolsBlock);
     }
 
-    repoLinks.forEach(link => {
+    projectLinks.forEach(link => {
       const action = document.createElement("a");
-      action.className = "software-project-repo";
+      action.className = "software-project-link";
       action.href = link.href;
-      action.target = "_blank";
-      action.rel = "noopener noreferrer";
+      if (/^https?:/i.test(link.href)) {
+        action.target = "_blank";
+        action.rel = "noopener noreferrer";
+      }
       action.textContent = `${link.textContent.trim()} ↗`;
       content.appendChild(action);
     });
@@ -1380,7 +1375,7 @@ function buildSoftwareProjectBoard(contentBody) {
     return { type, article };
   });
 
-  const order = ["chronovault", "ai-server", "vlc", "mods"];
+  const order = ["gravity-gridlock", "model-cleaver", "chronovault", "jobquestr", "radio-player", "ai-server"];
   projects.sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
   projects.forEach(project => grid.appendChild(project.article));
   board.append(kicker, lede, grid);
